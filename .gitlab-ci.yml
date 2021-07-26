@@ -1,10 +1,13 @@
-image: node:lts
-
-cache:
-  paths:
-    - node_modules/
-
-build:
+build-image:
+  image: docker:19.03.12
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  only:
+    - master
+  before_script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - npm install
-    - node_modules/.bin/grunt
+    - docker build -t $CI_REGISTRY/freifunkchemnitz/hopglass/frontend:master .
+    - docker push $CI_REGISTRY/freifunkchemnitz/hopglass/frontend:master
