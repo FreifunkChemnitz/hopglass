@@ -32,5 +32,5 @@ require.config({
 })
 
 require(["main", "helper"], function (main) {
-  getJSON("config.json").then(main)
+  getJSON("config/config.json").then(main)
 })
